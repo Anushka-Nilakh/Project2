@@ -1,0 +1,121 @@
+ <!DOCTYPE html>
+    <html>
+
+    <head>
+
+        <title>Phone Style Calculator</title>
+
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <link rel="stylesheet" href="style.css">
+
+    </head>
+
+    <body>
+
+        <div class="phone">
+
+            <input type="text" id="display"
+            class="display" readonly>
+
+            <div class="buttons">
+
+                <button class="gray"
+                onclick="clearDisplay()">AC</button>
+
+                <button class="gray"
+                onclick="append('%')">%</button>
+
+                <button class="gray"
+                onclick="append('/')">÷</button>
+
+                <button class="orange"
+                onclick="append('/')">÷</button>
+
+                <button class="dark"
+                onclick="append('7')">7</button>
+
+                <button class="dark"
+                onclick="append('8')">8</button>
+
+                <button class="dark"
+                onclick="append('9')">9</button>
+
+                <button class="orange"
+                onclick="append('*')">×</button>
+
+                <button class="dark"
+                onclick="append('4')">4</button>
+
+                <button class="dark"
+                onclick="append('5')">5</button>
+
+                <button class="dark"
+                onclick="append('6')">6</button>
+
+                <button class="orange"
+                onclick="append('-')">−</button>
+
+                <button class="dark"
+                onclick="append('1')">1</button>
+
+                <button class="dark"
+                onclick="append('2')">2</button>
+
+                <button class="dark"
+                onclick="append('3')">3</button>
+
+                <button class="orange"
+                onclick="append('+')">+</button>
+
+                <button class="dark zero"
+                onclick="append('0')">0</button>
+
+                <button class="dark"
+                onclick="append('.')">.</button>
+
+                <button class="orange"
+                onclick="calculate()">=</button>
+
+            </div>
+
+        </div>
+
+        <script>
+
+            function append(value){
+
+                document.getElementById("display").value += value;
+
+            }
+
+            function clearDisplay(){
+
+                document.getElementById("display").value = "";
+
+            }
+
+            function calculate(){
+
+                let exp =
+                document.getElementById("display").value;
+
+                fetch('/calculate?exp=' + encodeURIComponent(exp))
+
+                .then(response => response.text())
+
+                .then(data => {
+
+                    document.getElementById("display").value = data;
+
+                });
+
+            }
+
+        </script>
+
+    </body>
+
+    </html>
+
+    

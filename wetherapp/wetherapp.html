@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Weather App</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#87ceeb;
+
+}
+
+.container{
+
+    width:380px;
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 0 15px rgba(0,0,0,0.2);
+
+}
+
+h1{
+
+    text-align:center;
+    margin-bottom:20px;
+    color:#1e3a5f;
+
+}
+
+input{
+
+    width:100%;
+    padding:12px;
+    border:1px solid #999;
+    border-radius:6px;
+    margin-bottom:12px;
+    font-size:16px;
+
+}
+
+button{
+
+    width:100%;
+    padding:12px;
+    border:none;
+    background:#1e90ff;
+    color:white;
+    font-size:16px;
+    border-radius:6px;
+    cursor:pointer;
+    margin-bottom:20px;
+
+}
+
+button:hover{
+
+    background:#0066cc;
+
+}
+
+.weather-box{
+
+    background:#f4f9ff;
+    padding:15px;
+    border-radius:8px;
+
+}
+
+.weather-box p{
+
+    margin-bottom:12px;
+    font-size:18px;
+    color:#333;
+
+}
+
+span{
+
+    font-weight:bold;
+    color:#1e3a5f;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Weather App</h1>
+
+    <input type="text"
+    id="city"
+    placeholder="Enter city name">
+
+    <button onclick="getWeather()">
+        Get Weather
+    </button>
+
+    <div class="weather-box">
+
+        <p>
+            City:
+            <span id="location">
+                Pune
+            </span>
+        </p>
+
+        <p>
+            Temperature:
+            <span id="temp">
+                28°C
+            </span>
+        </p>
+
+        <p>
+            Weather:
+            <span id="desc">
+                Sunny
+            </span>
+        </p>
+
+        <p>
+            Humidity:
+            <span id="humidity">
+                65%
+            </span>
+        </p>
+
+        <p>
+            Wind Speed:
+            <span id="wind">
+                12 km/h
+            </span>
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+
+function getWeather(){
+
+    let city =
+    document.getElementById("city").value;
+
+    if(city === ""){
+
+        alert("Enter city name");
+        return;
+
+    }
+
+    let temps =
+    [22,25,28,30,32];
+
+    let weather =
+    ["Sunny","Cloudy","Rainy","Storm","Clear"];
+
+    let humidity =
+    [55,60,65,70,80];
+
+    let wind =
+    [10,12,14,16,18];
+
+    let random =
+    Math.floor(Math.random()*5);
+
+    document.getElementById("location").innerHTML =
+    city;
+
+    document.getElementById("temp").innerHTML =
+    temps[random] + "°C";
+
+    document.getElementById("desc").innerHTML =
+    weather[random];
+
+    document.getElementById("humidity").innerHTML =
+    humidity[random] + "%";
+
+    document.getElementById("wind").innerHTML =
+    wind[random] + " km/h";
+
+}
+
+</script>
+
+</body>
+
+</html>
