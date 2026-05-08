@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
 
-<title>Online Quiz Application</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<title>Online Quiz</title>
 
 <style>
 
@@ -15,148 +15,112 @@
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
+    font-family:Arial,sans-serif;
 }
 
 body{
-    height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    background:linear-gradient(135deg,#141e30,#243b55);
+
+    padding:40px;
+
 }
 
 .quiz-container{
-    width:450px;
-    background:rgba(255,255,255,0.1);
-    backdrop-filter:blur(12px);
-    border-radius:25px;
-    padding:30px;
-    color:white;
-    box-shadow:0 8px 32px rgba(0,0,0,0.3);
+
+    width:400px;
+    margin:auto;
+    padding:20px;
+    border:1px solid black;
+
 }
 
-.title{
+h1{
+
     text-align:center;
-    margin-bottom:25px;
+    margin-bottom:20px;
+
 }
 
-.title h1{
-    font-size:32px;
-    font-weight:700;
-}
+.question{
 
-.question-box{
-    margin-bottom:25px;
-}
+    margin-bottom:20px;
+    font-size:20px;
 
-.question-box h2{
-    font-size:22px;
-    line-height:1.5;
-}
-
-.options{
-    display:flex;
-    flex-direction:column;
-    gap:15px;
 }
 
 .option{
-    background:rgba(255,255,255,0.15);
-    padding:14px;
-    border-radius:12px;
+
+    border:1px solid black;
+    padding:10px;
+    margin-bottom:10px;
     cursor:pointer;
-    transition:0.3s;
-    border:2px solid transparent;
+
 }
 
-.option:hover{
-    background:rgba(255,255,255,0.25);
-    transform:translateY(-2px);
-}
+.selected{
 
-.option.selected{
-    border:2px solid #00e5ff;
-    background:rgba(0,229,255,0.2);
+    border:2px solid black;
+
 }
 
 button{
-    width:100%;
-    padding:14px;
-    border:none;
-    border-radius:12px;
-    margin-top:25px;
-    background:#00c6ff;
-    color:white;
-    font-size:17px;
-    cursor:pointer;
-    transition:0.3s;
-    font-weight:600;
-}
 
-button:hover{
-    background:#0072ff;
-    transform:scale(1.02);
+    width:100%;
+    padding:10px;
+    border:1px solid black;
+    background:none;
+    cursor:pointer;
+    margin-top:10px;
+
 }
 
 .result{
-    text-align:center;
-    margin-top:25px;
-    font-size:24px;
-    font-weight:600;
-    color:#00ffcc;
-}
 
-.footer{
-    margin-top:20px;
     text-align:center;
-    color:#ddd;
-    font-size:13px;
+    margin-top:20px;
+    font-size:22px;
+
 }
 
 </style>
+
 </head>
 
 <body>
 
 <div class="quiz-container">
 
-    <div class="title">
-        <h1>Online Quiz</h1>
+    <h1>Online Quiz</h1>
+
+    <div class="question"
+    id="question">
     </div>
 
-    <div class="question-box">
-        <h2 id="question">1. What does HTML stand for?</h2>
+    <div class="option"
+    id="opt1"
+    onclick="selectOption(this,'a')">
     </div>
 
-    <div class="options">
+    <div class="option"
+    id="opt2"
+    onclick="selectOption(this,'b')">
+    </div>
 
-        <div class="option" onclick="selectOption(this,'a')">
-            a) Hyper Text Markup Language
-        </div>
+    <div class="option"
+    id="opt3"
+    onclick="selectOption(this,'c')">
+    </div>
 
-        <div class="option" onclick="selectOption(this,'b')">
-            b) High Transfer Machine Language
-        </div>
-
-        <div class="option" onclick="selectOption(this,'c')">
-            c) Hyperlinks and Text Machine Language
-        </div>
-
-        <div class="option" onclick="selectOption(this,'d')">
-            d) Home Tool Markup Language
-        </div>
-
+    <div class="option"
+    id="opt4"
+    onclick="selectOption(this,'d')">
     </div>
 
     <button onclick="nextQuestion()">
         Next Question
     </button>
 
-    <div class="result" id="result"></div>
-
-    <div class="footer">
-        Online Quiz Application
+    <div class="result"
+    id="result">
     </div>
 
 </div>
@@ -166,58 +130,58 @@ button:hover{
 const quiz = [
 
 {
-    question:"1. What does HTML stand for?",
+    question:"1. Which language is used for webpage structure?",
     options:[
-        "Hyper Text Markup Language",
-        "High Transfer Machine Language",
-        "Hyperlinks and Text Machine Language",
-        "Home Tool Markup Language"
+        "HTML",
+        "CSS",
+        "Java",
+        "Python"
     ],
     answer:"a"
 },
 
 {
-    question:"2. Which language is used for styling web pages?",
+    question:"2. Which tag is used for image in HTML?",
     options:[
-        "HTML",
-        "JQuery",
+        "img",
+        "image",
+        "pic",
+        "src"
+    ],
+    answer:"a"
+},
+
+{
+    question:"3. Which language is used for styling webpages?",
+    options:[
+        "Python",
+        "Java",
         "CSS",
-        "XML"
+        "C++"
     ],
     answer:"c"
 },
 
 {
-    question:"3. Which language is used for web development?",
+    question:"4. JavaScript is used for?",
     options:[
-        "Python",
-        "JavaScript",
-        "C",
-        "Both Python and JavaScript"
+        "Styling",
+        "Database",
+        "Interactivity",
+        "Operating System"
     ],
-    answer:"d"
+    answer:"c"
 },
 
 {
-    question:"4. Which company developed Java?",
+    question:"5. Which symbol is used for id selector in CSS?",
     options:[
-        "Sun Microsystems",
-        "Google",
-        "Microsoft",
-        "Apple"
+        ".",
+        "#",
+        "*",
+        "@"
     ],
-    answer:"a"
-},
-
-{
-    question:"5. Which tag is used to insert image in HTML?",
-    options:[
-        "<img>",
-        "<image>",
-        "<pic>",
-        "<src>"
-    ],
-    answer:"a"
+    answer:"b"
 }
 
 ];
@@ -226,39 +190,78 @@ let currentQuestion = 0;
 let selected = "";
 let score = 0;
 
-function selectOption(element,option){
+loadQuestion();
 
-    let options = document.querySelectorAll(".option");
+function loadQuestion(){
+
+    selected = "";
+
+    document.getElementById("question").innerHTML =
+    quiz[currentQuestion].question;
+
+    document.getElementById("opt1").innerHTML =
+    "a) " + quiz[currentQuestion].options[0];
+
+    document.getElementById("opt2").innerHTML =
+    "b) " + quiz[currentQuestion].options[1];
+
+    document.getElementById("opt3").innerHTML =
+    "c) " + quiz[currentQuestion].options[2];
+
+    document.getElementById("opt4").innerHTML =
+    "d) " + quiz[currentQuestion].options[3];
+
+    let options =
+    document.querySelectorAll(".option");
 
     options.forEach(opt=>{
+
         opt.classList.remove("selected");
+
+    });
+
+}
+
+function selectOption(element,option){
+
+    let options =
+    document.querySelectorAll(".option");
+
+    options.forEach(opt=>{
+
+        opt.classList.remove("selected");
+
     });
 
     element.classList.add("selected");
 
     selected = option;
+
 }
 
 function nextQuestion(){
 
     if(selected===""){
-        alert("Please select an option");
+
+        alert("Select an option");
         return;
+
     }
 
-    if(selected===quiz[currentQuestion].answer){
+    if(selected ===
+    quiz[currentQuestion].answer){
+
         score++;
+
     }
 
     currentQuestion++;
 
-    if(currentQuestion===quiz.length){
+    if(currentQuestion === quiz.length){
 
         document.querySelector(".quiz-container").innerHTML = `
-        
-        <div class="title">
-            <h1>Quiz Completed 🎉</h1>
-        </div>
+
+        <h1>Quiz Completed</h1>
 
         <div class="result">
             Your Score: ${score} / ${quiz.length}
@@ -271,40 +274,15 @@ function nextQuestion(){
         `;
 
         return;
+
     }
 
     loadQuestion();
 
 }
 
-function loadQuestion(){
-
-    selected="";
-
-    document.getElementById("question").innerHTML =
-        quiz[currentQuestion].question;
-
-    let optionElements = document.querySelectorAll(".option");
-
-    optionElements.forEach((opt,index)=>{
-
-        let labels = ["a","b","c","d"];
-
-        opt.classList.remove("selected");
-
-        opt.innerHTML =
-            `${labels[index]}) ${quiz[currentQuestion].options[index]}`;
-
-        opt.setAttribute(
-            "onclick",
-            `selectOption(this,'${labels[index]}')`
-        );
-
-    });
-
-}
-
 </script>
 
 </body>
+
 </html>

@@ -1,0 +1,234 @@
+Links-
+https://repo1.maven.org/maven2/org/apache/commons/commons-math3/3.6.1/
+https://github.com/Cloudslab/cloudsim/releases
+
+
+
+
+
+
+package lab2;
+
+import org.cloudbus.cloudsim.*;
+import org.cloudbus.cloudsim.core.CloudSim;
+import org.cloudbus.cloudsim.provisioners.*;
+
+import java.util.*;
+
+public class SJF {
+
+    public static void main(String[] args) throws Exception {
+
+        System.out.println("Starting SJF Scheduler...");
+        System.out.println("Initialising...");
+
+        Scanner sc = new Scanner(System.in);
+
+        // Initialize CloudSim
+        CloudSim.init(1, Calendar.getInstance(), false);
+
+        // ---------------- DATACENTER ----------------
+
+        Datacenter datacenter = createDatacenter("DC_0");
+
+        // ---------------- BROKER ----------------
+
+        DatacenterBroker broker = new DatacenterBroker("Broker");
+
+        int brokerId = broker.getId();
+
+        // ---------------- VM CREATION ----------------
+
+        List<Vm> vmList = new ArrayList<>();
+
+        for (int i = 0; i < 3; i++) {
+
+            Vm vm = new Vm(
+                    i,
+                    brokerId,
+                    1000,
+                    1,
+                    512,
+                    1000,
+                    10000,
+                    "Xen",
+                    new CloudletSchedulerTimeShared()
+            );
+
+            vmList.add(vm);
+        }
+
+        broker.submitVmList(vmList);
+
+        // ---------------- CLOUDLET CREATION ----------------
+
+        int numCloudlets = 10;
+
+        List<Cloudlet> cloudletList = new ArrayList<>();
+
+        for (int i = 0; i < numCloudlets; i++) {
+
+            System.out.print(
+                    "Enter Cloudlet Length for Task "
+                            + i + ": "
+            );
+
+            long length = sc.nextLong();
+
+            Cloudlet cloudlet = new Cloudlet(
+                    i,
+                    length,
+                    1,
+                    300,
+                    300,
+
+                    new UtilizationModelFull(),
+                    new UtilizationModelFull(),
+                    new UtilizationModelFull()
+            );
+
+            cloudlet.setUserId(brokerId);
+
+            cloudletList.add(cloudlet);
+        }
+
+        // ---------------- SJF SORTING ----------------
+
+        cloudletList.sort(
+                Comparator.comparingLong(
+                        Cloudlet::getCloudletLength
+                )
+        );
+
+        // ---------------- VM ASSIGNMENT ----------------
+
+        for (int i = 0; i < cloudletList.size(); i++) {
+
+            cloudletList.get(i).setVmId(
+                    vmList.get(i % 3).getId()
+            );
+        }
+
+        broker.submitCloudletList(cloudletList);
+
+        // ---------------- START SIMULATION ----------------
+
+        CloudSim.startSimulation();
+
+        List<Cloudlet> resultList =
+                broker.getCloudletReceivedList();
+
+        CloudSim.stopSimulation();
+
+        // ---------------- OUTPUT ----------------
+
+        System.out.println("\n========== OUTPUT ==========");
+
+        double makespan = 0;
+
+        for (Cloudlet cloudlet : resultList) {
+
+            double time =
+                    cloudlet.getFinishTime()
+                            - cloudlet.getExecStartTime();
+
+            System.out.printf(
+                    "Cloudlet %d | VM: %d | DC: %d | Time: %.2f | Start: %.2f | Finish: %.2f\n",
+
+                    cloudlet.getCloudletId(),
+                    cloudlet.getVmId(),
+                    cloudlet.getResourceId(),
+                    time,
+                    cloudlet.getExecStartTime(),
+                    cloudlet.getFinishTime()
+            );
+
+            if (cloudlet.getFinishTime() > makespan) {
+
+                makespan =
+                        cloudlet.getFinishTime();
+            }
+        }
+
+        System.out.println(
+                "Makespan: " + makespan
+        );
+
+        System.out.println("Finished!");
+
+        sc.close();
+    }
+
+    // ---------------- DATACENTER METHOD ----------------
+
+    public static Datacenter createDatacenter(
+            String name
+    ) throws Exception {
+
+        List<Host> hostList =
+                new ArrayList<>();
+
+        // IMPORTANT:
+        // Create 4 PEs for handling 3 VMs
+
+        List<Pe> peList =
+                new ArrayList<>();
+
+        for (int i = 0; i < 4; i++) {
+
+            peList.add(
+                    new Pe(
+                            i,
+                            new PeProvisionerSimple(1000)
+                    )
+            );
+        }
+
+        Host host = new Host(
+                0,
+
+                new RamProvisionerSimple(8192),
+
+                new BwProvisionerSimple(100000),
+
+                1000000,
+
+                peList,
+
+                new VmSchedulerTimeShared(peList)
+        );
+
+        hostList.add(host);
+
+        DatacenterCharacteristics characteristics =
+                new DatacenterCharacteristics(
+
+                        "x86",
+                        "Linux",
+                        "Xen",
+
+                        hostList,
+
+                        10.0,
+                        3.0,
+                        0.05,
+                        0.001,
+                        0.0
+                );
+
+        return new Datacenter(
+
+                name,
+
+                characteristics,
+
+                new VmAllocationPolicySimple(
+                        hostList
+                ),
+
+                new LinkedList<Storage>(),
+
+                0
+        );
+    }
+}

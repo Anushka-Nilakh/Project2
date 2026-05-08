@@ -4,81 +4,61 @@
 <head>
 
 <meta charset="UTF-8">
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Online Quiz</title>
+<title>Currency Converter</title>
 
 <style>
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial,sans-serif;
-}
-
 body{
-
-    padding:40px;
-
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
 }
 
-.quiz-container{
-
-    width:400px;
-    margin:auto;
-    padding:20px;
-    border:1px solid black;
-
+.container{
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    width: 320px;
+    text-align: center;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
 }
 
-h1{
-
-    text-align:center;
-    margin-bottom:20px;
-
+h2{
+    margin-bottom: 20px;
+    color: #007bff;
 }
 
-.question{
-
-    margin-bottom:20px;
-    font-size:20px;
-
-}
-
-.option{
-
-    border:1px solid black;
-    padding:10px;
-    margin-bottom:10px;
-    cursor:pointer;
-
-}
-
-.selected{
-
-    border:2px solid black;
-
+input,
+select,
+button{
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 16px;
 }
 
 button{
-
-    width:100%;
-    padding:10px;
-    border:1px solid black;
-    background:none;
-    cursor:pointer;
-    margin-top:10px;
-
+    background: #007bff;
+    color: white;
+    border: none;
+    cursor: pointer;
 }
 
-.result{
+button:hover{
+    background: #0056b3;
+}
 
-    text-align:center;
-    margin-top:20px;
-    font-size:22px;
-
+#result{
+    margin-top: 20px;
+    font-size: 20px;
+    color: green;
 }
 
 </style>
@@ -87,202 +67,82 @@ button{
 
 <body>
 
-<div class="quiz-container">
+<div class="container">
 
-    <h1>Online Quiz</h1>
+<h2>Currency Converter</h2>
 
-    <div class="question"
-    id="question">
-    </div>
+<input type="number"
+id="amount"
+placeholder="Enter Amount">
 
-    <div class="option"
-    id="opt1"
-    onclick="selectOption(this,'a')">
-    </div>
+<select id="from">
 
-    <div class="option"
-    id="opt2"
-    onclick="selectOption(this,'b')">
-    </div>
+<option value="USD">USD</option>
+<option value="INR">INR</option>
+<option value="EUR">EUR</option>
+<option value="GBP">GBP</option>
 
-    <div class="option"
-    id="opt3"
-    onclick="selectOption(this,'c')">
-    </div>
+</select>
 
-    <div class="option"
-    id="opt4"
-    onclick="selectOption(this,'d')">
-    </div>
+<select id="to">
 
-    <button onclick="nextQuestion()">
-        Next Question
-    </button>
+<option value="INR">INR</option>
+<option value="USD">USD</option>
+<option value="EUR">EUR</option>
+<option value="GBP">GBP</option>
 
-    <div class="result"
-    id="result">
-    </div>
+</select>
+
+<button onclick="convertCurrency()">
+
+Convert Currency
+
+</button>
+
+<h3 id="result"></h3>
 
 </div>
 
 <script>
 
-const quiz = [
+// Currency Rates
 
-{
-    question:"1. Which language is used for webpage structure?",
-    options:[
-        "HTML",
-        "CSS",
-        "Java",
-        "Python"
-    ],
-    answer:"a"
-},
+const rates = {
 
-{
-    question:"2. Which tag is used for image in HTML?",
-    options:[
-        "img",
-        "image",
-        "pic",
-        "src"
-    ],
-    answer:"a"
-},
+    USD: 83,
+    INR: 1,
+    EUR: 90,
+    GBP: 105
 
-{
-    question:"3. Which language is used for styling webpages?",
-    options:[
-        "Python",
-        "Java",
-        "CSS",
-        "C++"
-    ],
-    answer:"c"
-},
+};
 
-{
-    question:"4. JavaScript is used for?",
-    options:[
-        "Styling",
-        "Database",
-        "Interactivity",
-        "Operating System"
-    ],
-    answer:"c"
-},
+// Convert Function
 
-{
-    question:"5. Which symbol is used for id selector in CSS?",
-    options:[
-        ".",
-        "#",
-        "*",
-        "@"
-    ],
-    answer:"b"
-}
+function convertCurrency(){
 
-];
+    const amount =
+    document.getElementById("amount").value;
 
-let currentQuestion = 0;
-let selected = "";
-let score = 0;
+    const from =
+    document.getElementById("from").value;
 
-loadQuestion();
+    const to =
+    document.getElementById("to").value;
 
-function loadQuestion(){
+    // Convert to INR first
 
-    selected = "";
+    const inr = amount * rates[from];
 
-    document.getElementById("question").innerHTML =
-    quiz[currentQuestion].question;
+    // Convert INR to target currency
 
-    document.getElementById("opt1").innerHTML =
-    "a) " + quiz[currentQuestion].options[0];
+    const result = inr / rates[to];
 
-    document.getElementById("opt2").innerHTML =
-    "b) " + quiz[currentQuestion].options[1];
-
-    document.getElementById("opt3").innerHTML =
-    "c) " + quiz[currentQuestion].options[2];
-
-    document.getElementById("opt4").innerHTML =
-    "d) " + quiz[currentQuestion].options[3];
-
-    let options =
-    document.querySelectorAll(".option");
-
-    options.forEach(opt=>{
-
-        opt.classList.remove("selected");
-
-    });
-
-}
-
-function selectOption(element,option){
-
-    let options =
-    document.querySelectorAll(".option");
-
-    options.forEach(opt=>{
-
-        opt.classList.remove("selected");
-
-    });
-
-    element.classList.add("selected");
-
-    selected = option;
-
-}
-
-function nextQuestion(){
-
-    if(selected===""){
-
-        alert("Select an option");
-        return;
-
-    }
-
-    if(selected ===
-    quiz[currentQuestion].answer){
-
-        score++;
-
-    }
-
-    currentQuestion++;
-
-    if(currentQuestion === quiz.length){
-
-        document.querySelector(".quiz-container").innerHTML = `
-
-        <h1>Quiz Completed</h1>
-
-        <div class="result">
-            Your Score: ${score} / ${quiz.length}
-        </div>
-
-        <button onclick="location.reload()">
-            Restart Quiz
-        </button>
-
-        `;
-
-        return;
-
-    }
-
-    loadQuestion();
+    document.getElementById("result").innerHTML =
+    "Converted Amount: " + result.toFixed(2) + " " + to;
 
 }
 
 </script>
 
 </body>
-
 </html>
